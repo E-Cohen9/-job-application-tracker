@@ -9,6 +9,8 @@ class Config:
         "DATABASE_URL", "sqlite:///dev.db"
     )
 
+    JWT_SECRET = os.environ.get("JWT_SECRET")
+    JWT_LIFETIME_SECONDS = 3600
 
 class DevelopmentConfig(Config):
     DEBUG = True

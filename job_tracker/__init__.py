@@ -9,6 +9,7 @@ def create_app(config_name):
     app.config.from_object(config_map[config_name])
 
     from .extensions import db, migrate
+    from . import models
 
     db.init_app(app)
     migrate.init_app(app, db)
@@ -17,4 +18,10 @@ def create_app(config_name):
 
     app.register_blueprint(bp)
 
+    from .auth import auth_bp
+    app.register_blueprint(auth_bp)
+
+    from .applications import applications_bp
+    app.register_blueprint(applications_bp)
+    
     return app
