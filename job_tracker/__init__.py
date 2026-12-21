@@ -1,5 +1,6 @@
 from flask import Flask
 from .config import config_map
+from .errors import register_error_handlers
 
 
 def create_app(config_name):
@@ -23,5 +24,7 @@ def create_app(config_name):
 
     from .applications import applications_bp
     app.register_blueprint(applications_bp)
-    
+
+    register_error_handlers(app)
+
     return app
